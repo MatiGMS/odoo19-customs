@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="purchase_order_form_tasa_conversion" model="ir.ui.view">
+        <field name="name">purchase.order.form.tasa.conversion</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='currency_id']" position="after">
+                <field name="tasa_conversion"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/field[@name='price_unit']" position="after">
+                <field name="supplier_currency_id" string="Moneda prov." optional="show"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
