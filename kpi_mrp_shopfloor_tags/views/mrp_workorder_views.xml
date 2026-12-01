@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Limpiar contexto de filtros por defecto en la acción que abre el Shop Floor -->
+    <record id="mrp_workorder.action_mrp_display" model="ir.actions.act_window">
+        <field name="context">{}</field>
+    </record>
+
+    <!-- Fallback si tu build utiliza acción de cliente o acción secundaria de workorders -->
+    <record id="mrp_workorder.mrp_workorder_action_shopfloor" model="ir.actions.act_window">
+        <field name="context">{}</field>
+    </record>
+</odoo>
