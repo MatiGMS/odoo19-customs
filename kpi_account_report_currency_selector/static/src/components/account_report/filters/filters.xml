@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="kpi_account_report_currency_selector.CurrencyFilter">
+        <div t-if="controller.options.available_currencies and controller.options.available_currencies.length > 1"
+             id="filter_currency">
+            <Dropdown>
+                <button class="btn btn-secondary o-dropdown dropdown-toggle dropdown">
+                    <i class="fa fa-money me-1"/>
+                    <t t-esc="controller.options.selected_currency_name"/>
+                </button>
+                <t t-set-slot="content">
+                    <t t-foreach="controller.options.available_currencies" t-as="currency" t-key="currency.id">
+                        <DropdownItem
+                            class="{ 'selected': currency.selected }"
+                            onSelected="() => this.selectCurrency(currency.id)">
+                            <span class="fw-bold me-1" t-esc="currency.name"/>
+                            <span class="text-muted" t-esc="currency.symbol"/>
+                        </DropdownItem>
+                    </t>
+                </t>
+            </Dropdown>
+        </div>
+    </t>
+
+    <t t-inherit="account_reports.AccountReportFiltersCustomizable" t-inherit-mode="extension">
+        <xpath expr="//div[@id='filter_date']" position="after">
+            <t t-call="kpi_account_report_currency_selector.CurrencyFilter"/>
+        </xpath>
+    </t>
+
+    <t t-inherit="account_reports.PartnerLedgerFilters" t-inherit-mode="extension">
+        <xpath expr="//div[@id='filter_date']" position="after">
+            <t t-call="kpi_account_report_currency_selector.CurrencyFilter"/>
+        </xpath>
+    </t>
+
+    <t t-inherit="account_reports.AgedPartnerBalanceFilters" t-inherit-mode="extension">
+        <xpath expr="//div[@id='filter_date']" position="after">
+            <t t-call="kpi_account_report_currency_selector.CurrencyFilter"/>
+        </xpath>
+    </t>
+
+    <t t-inherit="account_reports.JournalReportFilters" t-inherit-mode="extension">
+        <xpath expr="//div[@id='filter_date']" position="after">
+            <t t-call="kpi_account_report_currency_selector.CurrencyFilter"/>
+        </xpath>
+    </t>
+
+    <t t-inherit="account_reports.DeferredFilters" t-inherit-mode="extension">
+        <xpath expr="//div[@id='filter_date']" position="after">
+            <t t-call="kpi_account_report_currency_selector.CurrencyFilter"/>
+        </xpath>
+    </t>
+
+    <t t-inherit="account_reports.SalesReportFilters" t-inherit-mode="extension">
+        <xpath expr="//div[@id='filter_date']" position="after">
+            <t t-call="kpi_account_report_currency_selector.CurrencyFilter"/>
+        </xpath>
+    </t>
+
+    <t t-inherit="account_reports.GenericTaxReportFiltersCustomizable" t-inherit-mode="extension">
+        <xpath expr="//div[@id='filter_date']" position="after">
+            <t t-call="kpi_account_report_currency_selector.CurrencyFilter"/>
+        </xpath>
+    </t>
+
+    <t t-inherit="account_reports.MulticurrencyRevaluationReportFilters" t-inherit-mode="extension">
+        <xpath expr="//div[@id='filter_date']" position="after">
+            <t t-call="kpi_account_report_currency_selector.CurrencyFilter"/>
+        </xpath>
+    </t>
+</templates>
