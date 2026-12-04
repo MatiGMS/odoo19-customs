@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'KPI+ MRP Shop Floor Tags & Full View',
-    'version': '19.0.1.4.0',
+    'version': '19.0.1.6.0',
     'category': 'Manufacturing/Manufacturing',
-    'summary': 'Etiquetas de MO, paginación completa y buscador limpio en Shop Floor',
+    'summary': 'Etiquetas de MO, paginación completa y filtro últimos 3 días en Shop Floor',
     'depends': ['mrp', 'mrp_workorder'],
     'data': [],
     'assets': {
