@@ -1,45 +1,42 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <template id="cart_salesperson_info_template" inherit_id="website_sale.cart">
-        <xpath expr="." position="inside">
-            <div class="container mt-4 mb-5" id="kpi_salesperson_info_container">
-                <div class="card border-primary shadow-sm">
-                    <div class="card-header bg-primary text-white">
-                        <i class="fa fa-briefcase mr-2"/> Información de Venta (Solo Uso Interno)
+        <xpath expr="//t[@t-call='website_sale.cart_lines']" position="after">
+            <div class="mt-4 mb-4" id="kpi_salesperson_info_container" groups="base.group_user">
+                <div class="card border-secondary shadow-sm">
+                    <div class="card-header bg-light fw-bold">
+                        <i class="fa fa-briefcase me-2"/> Información de Venta (Uso Interno)
                     </div>
                     <div class="card-body">
                         <div class="row">
-                            <!-- Cliente -->
-                            <div class="col-md-6 mb-3">
-                                <label class="font-weight-bold">Cliente *</label>
-                                <input type="text" name="ws_client_name" class="form-control ws_info_input" 
-                                       t-att-value="website_sale_order.ws_client_name" 
-                                       placeholder="Nombre del cliente real"/>
-                            </div>
-                            
-                            <!-- Comisiones -->
-                            <div class="col-md-6 mb-3">
-                                <label class="font-weight-bold">Comisiones *</label>
-                                <input type="text" name="ws_commission" class="form-control ws_info_input" 
-                                       t-att-value="website_sale_order.ws_commission" 
-                                       placeholder="Ej. 10% o $500"/>
-                            </div>
-                            
-                            <!-- Indicaciones -->
                             <div class="col-md-12 mb-3">
-                                <label class="font-weight-bold">Indicaciones *</label>
-                                <textarea name="ws_indications" class="form-control ws_info_input" rows="2" 
+                                <label class="form-label fw-bold">Cliente Existente *</label>
+                                <t t-set="partners" t-value="request.env['res.partner'].sudo().search([
+                                    ('parent_id', '=', False),
+                                    ('type', '=', 'contact'),
+                                    '|', ('company_id', '=', False), ('company_id', '=', website.company_id.id)
+                                ], limit=500, order='name asc')"/>
+                                <select name="partner_id" id="ws_partner_id" class="form-select ws_info_input">
+                                    <option value="">-- Seleccionar cliente --</option>
+                                    <t t-foreach="partners" t-as="p">
+                                        <option t-att-value="p.id" t-att-selected="website_sale_order.partner_id.id == p.id">
+                                            <t t-esc="p.display_name"/>
+                                        </option>
+                                    </t>
+                                </select>
+                            </div>
+
+                            <div class="col-md-12 mb-3">
+                                <label class="form-label fw-bold">Indicaciones</label>
+                                <textarea name="ws_indications" id="ws_indications" class="form-control ws_info_input" rows="2"
                                           placeholder="Instrucciones logísticas o comerciales..."><t t-esc="website_sale_order.ws_indications"/></textarea>
                             </div>
-                            
-                            <!-- Cliente Nuevo (Checkbox) -->
+
                             <div class="col-md-12">
-                                <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" name="ws_is_new_client" class="custom-control-input ws_info_input" 
-                                           id="ws_is_new_client" 
-                                           t-att-checked="website_sale_order.ws_is_new_client"/>
-                                    <label class="custom-control-label" for="ws_is_new_client">Es un Cliente Nuevo</label>
-                                </div>
+                                <button type="button" id="btn_create_quotation" class="btn btn-primary w-100 fw-bold">
+                                    <i class="fa fa-file-text-o me-2"/> Crear Cotización (Sin pago web)
+                                </button>
+                                <div id="ws_quotation_feedback" class="mt-3"/>
                             </div>
                         </div>
                     </div>
