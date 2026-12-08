@@ -8,7 +8,9 @@ import { MrpDisplay } from "@mrp_workorder/mrp_display/mrp_display";
 patch(MrpDisplay.prototype, {
     setup() {
         super.setup(...arguments);
-        this.state.limit = 5000;
+
+        // 1. Definir paginación de 70 tarjetas por página (en lugar de 40)
+        this.state.limit = 70;
 
         const setupDefault3DaysFilter = () => {
             const searchModel = this.env.searchModel;
@@ -16,7 +18,7 @@ patch(MrpDisplay.prototype, {
                 return;
             }
 
-            // 1. Limpiar facetas precargadas por defecto (ej: Orden de fabricación lista)
+            // 2. Limpiar facetas precargadas por defecto (ej: Orden de fabricación lista)
             if (searchModel.facets?.length) {
                 const groupIds = [
                     ...new Set(searchModel.facets.map((f) => f.groupId)),
@@ -26,7 +28,7 @@ patch(MrpDisplay.prototype, {
                 }
             }
 
-            // 2. Verificar si ya creamos el filtro dinámico para no duplicarlo
+            // 3. Evitar duplicación si el filtro dinámico ya existe
             const existing = Object.values(searchModel.searchItems || {}).find(
                 (item) => item.description === "Últimos 3 días"
             );
@@ -37,7 +39,7 @@ patch(MrpDisplay.prototype, {
                 return;
             }
 
-            // 3. Calcular fecha límite (Hoy - 3 días en formato YYYY-MM-DD HH:MM:SS)
+            // 4. Calcular fecha límite (Hoy - 3 días)
             const dateLimit = new Date();
             dateLimit.setDate(dateLimit.getDate() - 3);
             const yyyy = dateLimit.getFullYear();
@@ -45,7 +47,7 @@ patch(MrpDisplay.prototype, {
             const dd = String(dateLimit.getDate()).padStart(2, "0");
             const formattedDate = `${yyyy}-${mm}-${dd} 00:00:00`;
 
-            // 4. Inyectar y activar el filtro nativo en la barra de búsqueda
+            // 5. Activar filtro por defecto en la barra de búsqueda
             if (typeof searchModel.createNewFilters === "function") {
                 searchModel.createNewFilters([
                     {
@@ -74,7 +76,8 @@ patch(MrpDisplay.prototype, {
         const params = super._makeModelParams(...arguments);
 
         if (params.config) {
-            params.config.limit = 5000;
+            // 6. Sincronizar límite inicial de RelationalModel a 70 registros
+            params.config.limit = 100;
 
             const tagFieldDef = {
                 name: "shopfloor_tags_data",
