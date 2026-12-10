@@ -6,7 +6,7 @@
     'depends': ['product'],
     'assets': {
         'web.assets_backend': [
-            'product_catalog_wide_qty/static/src/scss/catalog_qty.scss',
+            'kpi_product_catalog_wide_qty/static/src/css/catalog_qty.css',
         ],
     },
     'installable': True,
