@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_picking_form_credit_limit_warning" model="ir.ui.view">
+        <field name="name">stock.picking.form.credit.limit.warning</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form/header" position="after">
+                <field name="show_credit_limit_warning" invisible="1"/>
+                <field name="credit_limit_currency_id" invisible="1"/>
+                <div class="alert alert-warning mb-0" role="alert" invisible="not show_credit_limit_warning">
+                    El cliente
+                    <strong class="text-info">
+                        <field name="credit_warning_partner_id" readonly="1" options="{'no_open': True}"/>
+                    </strong>
+                    supera su límite de crédito (<field name="partner_credit_limit" readonly="1"/>) con una deuda facturada de
+                    <field name="partner_current_credit" readonly="1"/>. El exceso total es de
+                    <strong>
+                        <field name="credit_limit_excess_amount" readonly="1"/>
+                    </strong>.
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>
